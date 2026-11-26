@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GetController;
 use App\Http\Controllers\DeleteController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\UpdateController;
 
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -36,4 +37,11 @@ Route::post('/Appointment', [PostController::class, 'appointmentpost']);
 Route::post('/Billing', [PostController::class, 'billingpost']);
 Route::post('/Treatment', [PostController::class, 'Treatmentpost']);
 Route::post('/Treatment_categories', [PostController::class, 'Treatmentcategoriespost']);
-
+//UPDATE
+Route::put('/Doctor/{id}', [UpdateController::class, 'doctorUpdate']);
+Route::put('/Patient/{id}', [UpdateController::class, 'patientUpdate']);
+Route::put('/Staff/{id}', [UpdateController::class, 'staffUpdate']);
+Route::put('/Appointment/{id}', [UpdateController::class, 'appointmentUpdate']);
+Route::put('/Billing/{id}', [UpdateController::class, 'billingUpdate']);
+Route::put('/Treatment/{id}', [UpdateController::class, 'treatmentUpdate']);
+Route::put('/Treatment_categories/{id}', [UpdateController::class, 'TreatmentcategoriesUpdate']);
